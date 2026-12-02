@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | BloodLink – Share Life, Give Blood</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-red-50 via-white to-red-100 font-sans text-gray-800">
+
+  <main class="flex min-h-screen items-center justify-center px-4 py-10">
+    <div class="w-full max-w-2xl rounded-3xl bg-white p-8 shadow-2xl sm:p-12">
+
+      <!-- Header -->
+      <div class="text-center">
+        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-lg shadow-brand-600/30">
+          <svg class="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5c-.3 0-.6.15-.78.4C9.6 5.1 5 11.4 5 15a7 7 0 0 0 14 0c0-3.6-4.6-9.9-6.22-12.1A.97.97 0 0 0 12 2.5Z"/>
+          </svg>
+        </span>
+        <h1 class="mt-4 text-3xl font-bold text-gray-900">Create your account</h1>
+        <p class="mt-2 text-gray-500">Join <span class="font-semibold text-brand-600">BloodLink</span> and become a life saver.</p>
+      </div>
+
+      <div id="formAlert" class="mt-6 hidden rounded-lg px-4 py-3 text-sm" role="alert"></div>
+
+      <form id="registerForm" class="mt-6 grid gap-5 sm:grid-cols-2" novalidate>
+
+        <div class="sm:col-span-2">
+          <label for="fullName" class="mb-1.5 block text-sm font-medium text-gray-700">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="John Doe" autocomplete="name"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200" />
+          <p class="error mt-1 hidden text-sm text-red-600" data-for="fullName"></p>
+        </div>
+
+        <div>
+          <label for="email" class="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200" />
+          <p class="error mt-1 hidden text-sm text-red-600" data-for="email"></p>
+        </div>
+
+        <div>
+          <label for="phone" class="mb-1.5 block text-sm font-medium text-gray-700">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="9876543210" autocomplete="tel" maxlength="10"
+            class="w-full rounded-lg border border-gray-300 px-4 py-2.5 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200" />
+          <p class="error mt-1 hidden text-sm text-red-600" data-for="phone"></p>
+        </div>
+
+        <!-- Blood group: radio "chips" -->
+        <fieldset class="sm:col-span-2">
+          <legend class="mb-1.5 block text-sm font-medium text-gray-700">Blood Group</legend>
+          <div id="bloodGroup" class="grid grid-cols-4 gap-2 sm:grid-cols-8">
+            <!-- options rendered by register.js -->
+          </div>
+          <p class="error mt-1 hidden text-sm text-red-600" data-for="bloodGroup"></p>
+        </fieldset>
+
+        <div>
+          <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700">Password</label>
+          <div class="relative">
+            <input type="password" id="password" name="password" placeholder="Min. 6 characters" autocomplete="new-password"
+              class="w-full rounded-lg border border-gray-300 px-4 py-2.5 pr-16 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200" />
+            <button type="button" data-toggle="password"
+              class="absolute inset-y-0 right-0 px-4 text-sm font-medium text-gray-500 hover:text-brand-600">Show</button>
+          </div>
+          <p class="error mt-1 hidden text-sm text-red-600" data-for="password"></p>
+        </div>
+
+        <div>
+          <label for="confirmPassword" class="mb-1.5 block text-sm font-medium text-gray-700">Confirm Password</label>
+          <div class="relative">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password"
+              class="w-full rounded-lg border border-gray-300 px-4 py-2.5 pr-16 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-200" />
+            <button type="button" data-toggle="confirmPassword"
+              class="absolute inset-y-0 right-0 px-4 text-sm font-medium text-gray-500 hover:text-brand-600">Show</button>
+          </div>
+          <p class="error mt-1 hidden text-sm text-red-600" data-for="confirmPassword"></p>
+        </div>
+
+        <button type="submit"
+          class="w-full rounded-lg bg-brand-600 py-3 font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-200 active:scale-[.99] sm:col-span-2">
+          Register
+        </button>
+      </form>
+
+      <p class="mt-8 text-center text-sm text-gray-600">
+        Already have an account?
+        <a href="login.html" class="font-semibold text-brand-600 hover:text-brand-700 hover:underline">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/validation.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
